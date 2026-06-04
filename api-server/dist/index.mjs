@@ -38937,25 +38937,24 @@ var logger = (0, import_pino.default)({
 
 // src/app.ts
 var app = (0, import_express9.default)();
-app.use(
-  (0, import_pino_http.default)({
-    logger,
-    serializers: {
-      req(req) {
-        return {
-          id: req.id,
-          method: req.method,
-          url: req.url?.split("?")[0]
-        };
-      },
-      res(res) {
-        return {
-          statusCode: res.statusCode
-        };
-      }
+var httpLogger = (0, import_pino_http.pinoHttp)({
+  logger,
+  serializers: {
+    req(req) {
+      return {
+        id: req.id,
+        method: req.method,
+        url: req.url?.split("?")[0]
+      };
+    },
+    res(res) {
+      return {
+        statusCode: res.statusCode
+      };
     }
-  })
-);
+  }
+});
+app.use(httpLogger);
 app.use((0, import_cors.default)());
 app.use(import_express9.default.json());
 app.use(import_express9.default.urlencoded({ extended: true }));

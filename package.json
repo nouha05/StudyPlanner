@@ -7,5 +7,8 @@
       "esbuild",
       "sharp"
     ]
+  },
+  "dependencies": {
+    "pino-http": "^8.6.1"
   }
 }
